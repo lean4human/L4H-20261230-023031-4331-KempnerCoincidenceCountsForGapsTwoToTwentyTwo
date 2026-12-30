@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Kempner function",
+      "id": "positive",
+      "lean_fragment": "0 < m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S(k+n) = S(k)",
+      "id": "divides",
+      "lean_fragment": "a ∣ m.factorial ∧ b ∣ m.factorial",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Kempner function",
+      "id": "least",
+      "lean_fragment": "0 < j → j < m → ¬ a ∣ j.factorial ∧ ¬ b ∣ j.factorial",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S(k)",
+      "id": "start",
+      "lean_fragment": "1 ≤ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k+n",
+      "id": "gaps",
+      "lean_fragment": "i.val + 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1,2,2,3,0,9,3,2,5,18,2,28,9,2,1,53,2,79,5,10,23",
+      "id": "counts",
+      "lean_fragment": "1, 2, 2, 3, 0, 9, 3, 2, 5, 18, 2, 28, 9, 2, 1, 53, 2, 79, 5, 10, 23",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "number of times",
+      "id": "exact",
+      "lean_fragment": "k ∈ K ↔",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3d8d5ecfe8c92e59c127bbefdb791f52a1bfa191",
+  "reading": {
+    "en": {
+      "contribution": "Each count includes all positive starting indices and rules out further occurrences after any finite search.",
+      "credit": "T. D. Noe contributed the conjectural counts in OEIS A099118. This question covers the listed gaps beyond the one attributed to L. Tutescu.",
+      "motivation": "How often can a fixed shift leave the least factorial index unchanged?",
+      "statement": "For $k\\ge 1$, let $S(k)$ be the least positive integer $m$ such that $k\\mid m!$. For $n=2,\\ldots,22$ in order, are the numbers of positive integers $k$ satisfying $S(k+n)=S(k)$ exactly $1,2,2,3,0,9,3,2,5,18,2,28,9,2,1,53,2,79,5,10,23$?",
+      "title": "Equal values of the Kempner function at gaps two through twenty-two"
+    },
+    "zh": {
+      "contribution": "每个计数涵盖所有正整数起点，要求排除任何有限排查之后的额外解。",
+      "credit": "T. D. Noe 在 OEIS A099118 中给出这些猜测计数。这里单列相邻情形以外的 21 种间距。",
+      "motivation": "固定间距后，最小阶乘下标会有多少次保持不变？",
+      "statement": "对正整数 $k$，记 $S(k)$ 为满足 $k\\mid m!$ 的最小正整数 $m$。当 $n$ 依次取 $2,\\ldots,22$ 时，满足 $S(k+n)=S(k)$ 的正整数 $k$ 的个数是否依次为 $1,2,2,3,0,9,3,2,5,18,2,28,9,2,1,53,2,79,5,10,23$？",
+      "title": "Kempner 函数在间距 2 到 22 下的相等次数"
+    }
+  },
+  "repository": "lean4human/L4H-20261230-023031-4331-KempnerCoincidenceCountsForGapsTwoToTwentyTwo",
+  "review_scope": {
+    "boundary_cases": "Inputs are positive integers and $S(1)=1$. There is no upper limit on the starting index.",
+    "correspondence": {
+      "conclusion": "Each count includes all positive starting indices and rules out further occurrences after any finite search.",
+      "correspondence": "The finite set contains all and only matching smaller indices. Its cardinality is the corresponding list entry. Index zero in the list denotes gap two.",
+      "definitions": "Equality means that both inputs divide the same factorial and neither divides any factorial of a smaller positive index.",
+      "hypotheses": "There are 21 gaps from 2 to 22 inclusive.",
+      "reviewer": "site-review-j3sl4zMMqq2wEjcpd1hRQc6TVCVCUaKXh2dT0D-6xzM",
+      "scope": "Inputs are positive integers and $S(1)=1$. There is no upper limit on the starting index.",
+      "source_statement": "For $k\\ge 1$, let $S(k)$ be the least positive integer $m$ such that $k\\mid m!$. For $n=2,\\ldots,22$ in order, are the numbers of positive integers $k$ satisfying $S(k+n)=S(k)$ exactly $1,2,2,3,0,9,3,2,5,18,2,28,9,2,1,53,2,79,5,10,23$?"
+    },
+    "dependencies": "Mathlib factorials, natural divisibility, finite sets and indexed lists.",
+    "domains": "Positive integers and positive factorial indices.",
+    "nonvacuity": "The positive factorial indices for inputs one and two are one and two.",
+    "preparer": "site-publication-3d8d5ecfe8c92e59c127bbefdb791f52a1bfa191",
+    "reviewer": "site-review-j3sl4zMMqq2wEjcpd1hRQc6TVCVCUaKXh2dT0D-6xzM",
+    "source_sha256": "4dc3714e8ff6644a4b044f9b1bbd39307decd6c07c5c57e23fa66eb774f72171",
+    "target_digest": "3b2caedb16fcb2046790307c872a46e3fa8a3748d04bedc8bbff2afc66ac95c8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "T. D. Noe"
+    ],
+    "locator": "OEIS A099118, revision 10, lines 2 and 3, entries two through twenty-two",
+    "path": "README.md",
+    "prior_credit": "T. D. Noe contributed the conjectural counts in OEIS A099118. This question covers the listed gaps beyond the one attributed to L. Tutescu.",
+    "revision": "3d8d5ecfe8c92e59c127bbefdb791f52a1bfa191",
+    "sha256": "4dc3714e8ff6644a4b044f9b1bbd39307decd6c07c5c57e23fa66eb774f72171"
+  },
+  "source_digest": "4dc3714e8ff6644a4b044f9b1bbd39307decd6c07c5c57e23fa66eb774f72171",
+  "sources": {
+    "README.md": {
+      "sha256": "4dc3714e8ff6644a4b044f9b1bbd39307decd6c07c5c57e23fa66eb774f72171"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Factorial.Basic\nimport Mathlib.Data.Finset.Card\n\ndef sameKempnerValue (a b : ℕ) : Prop :=\n  ∃ m : ℕ, 0 < m ∧ a ∣ m.factorial ∧ b ∣ m.factorial ∧\n    ∀ j : ℕ, 0 < j → j < m → ¬ a ∣ j.factorial ∧ ¬ b ∣ j.factorial\n\ndef wishpool_target_prop : Prop :=\n  ∀ i : Fin 21, ∃ K : Finset ℕ,\n    K.card = ([1, 2, 2, 3, 0, 9, 3, 2, 5, 18, 2, 28, 9, 2, 1, 53, 2, 79, 5, 10, 23] : List ℕ).get i ∧\n    ∀ k : ℕ, k ∈ K ↔ 1 ≤ k ∧ sameKempnerValue k (k + (i.val + 2))\n",
+    "state": "preparing",
+    "target_digest": "3b2caedb16fcb2046790307c872a46e3fa8a3748d04bedc8bbff2afc66ac95c8"
+  },
+  "target_id": "proposition"
+}

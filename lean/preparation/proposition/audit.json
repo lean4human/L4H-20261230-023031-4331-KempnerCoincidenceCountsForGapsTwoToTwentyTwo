@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At input one the accepted minimum is one, even though zero factorial is also one.",
+      "clause": "positive",
+      "conclusion": "The witness index lies in the positive-minimum convention used by the frozen target.",
+      "definitions": "The witness is an index of a factorial and is compared only with earlier positive indices.",
+      "dependencies": "Natural factorial divisibility and well-ordering give existence of the least positive index.",
+      "hypotheses": "Both inputs represent positive integers in the surrounding clauses of the target.",
+      "nonvacuity": "An eligible index always exists because each positive input divides its own factorial.",
+      "quantifiers": "A witness ranges over natural numbers restricted to the strictly positive candidates.",
+      "scope_and_credit": "The original OEIS companion entry gives the positive variant and distinguishes the earlier zero convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Inputs sixteen and eighteen both first divide six factorial, furnishing the gap-two equality.",
+      "clause": "divides",
+      "conclusion": "Each input is shown to divide the identical factorial, as required for equality of their minima.",
+      "definitions": "The factorial is taken for the single witness index and tested against each original input.",
+      "dependencies": "Natural divisibility checks integer factors of the same factorial for the two independent inputs.",
+      "hypotheses": "The positivity of the witness and inputs is enforced by the surrounding predicate and quantified claim.",
+      "nonvacuity": "The same positive factorial index can serve as a witness for distinct inputs as the gap-two example shows.",
+      "quantifiers": "Both inputs must satisfy the divisibility condition at the same quantified natural index.",
+      "scope_and_credit": "This is the common equality condition from line three of the assigned entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Sixteen and eighteen first divide six factorial and neither divides any smaller positive factorial.",
+      "clause": "least",
+      "conclusion": "The common witness is minimal for both inputs, ruling out equality from merely sharing a larger factorial.",
+      "definitions": "The conjunction of failures excludes a smaller valid answer separately for each input.",
+      "dependencies": "The conditions use strict natural order on the witness index and natural divisibility.",
+      "hypotheses": "Earlier indices are positive and strictly smaller than the candidate witness.",
+      "nonvacuity": "There is no earlier positive index to check for a valid witness at index one.",
+      "quantifiers": "For every positive index below the witness, both divisibility tests must fail.",
+      "scope_and_credit": "The formal condition agrees with the version of the Kempner definition stated in the public source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first start and gap one the two values are one and two, so the two conventions agree on inequality.",
+      "clause": "start",
+      "conclusion": "The consecutive case and every exact gap count concern all positive starts.",
+      "definitions": "The right-hand input is obtained by adding the gap to this starting number.",
+      "dependencies": "The guard depends only on the usual order on natural numbers and the gap shift.",
+      "hypotheses": "The explicit guard excludes zero and imposes no numerical upper limit.",
+      "nonvacuity": "Positive starting inputs exist at every gap and have well-defined Kempner values.",
+      "quantifiers": "The universal range of the starting number is all natural numbers at least one.",
+      "scope_and_credit": "The unbounded source questions are kept distinct from the finite search reported in line four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index models gap two and the last index models gap twenty-two.",
+      "clause": "gaps",
+      "conclusion": "The target uses the advertised gap for each count in its correct source position.",
+      "definitions": "The map adds two to the finite index and therefore selects the gap used in the positive-input comparison.",
+      "dependencies": "Finite indexing provides the array position and natural addition gives the matching input gap.",
+      "hypotheses": "Only the published gaps from two through twenty-two are in the array.",
+      "nonvacuity": "For gap two the direct witness at start sixteen is included under the offset convention.",
+      "quantifiers": "The zero-based finite index ranges over twenty-one gaps before selecting its set of starts.",
+      "scope_and_credit": "This clause covers the remaining entries in the original table after the separate consecutive case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Gap six has cardinality zero and gap twenty-two has cardinality twenty-three.",
+      "clause": "counts",
+      "conclusion": "Every count appears at the exact place shown in the frozen sequence after its first entry.",
+      "definitions": "The array entry gives the predicted number of distinct positive starting inputs for that gap.",
+      "dependencies": "The cardinality uses a finite set of natural numbers and an explicitly indexed list of natural values.",
+      "hypotheses": "The cardinality is evaluated on a finite set, with no finite search cap on the surrounding membership equivalence.",
+      "nonvacuity": "The gap-two case has a displayed equality at sixteen and eighteen and the bounded replay found exactly one.",
+      "quantifiers": "For each fixed gap one existential finite set is required and its cardinality is checked.",
+      "scope_and_credit": "The counts are those credited to Noe in the edition. The finite computation supports but does not settle them.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Start zero is excluded and no large positive start can lie outside the specification merely because its index is large.",
+      "clause": "exact",
+      "conclusion": "Every qualifying positive start is included and nonqualifying starts are excluded.",
+      "definitions": "The biconditional ties inclusion in the finite set to positivity and the exact equality predicate.",
+      "dependencies": "This uses the common least-index predicate and finite-set membership, with quantification over all starts.",
+      "hypotheses": "A start must satisfy the positive-input guard and the common least factorial-index condition.",
+      "nonvacuity": "The finite replay explicitly exhibits counted starts at multiple gaps and validates the offset at gap two.",
+      "quantifiers": "Membership is checked for all natural starting numbers under one selected gap.",
+      "scope_and_credit": "Line three describes the total number of occurrences; line four records finite historical checking as evidence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "72fc3c6772e9978b4140b298b7ad1807511290028a1857c2ac86e2ebf241ee10",
+  "repository": "lean4human/L4H-20261230-023031-4331-KempnerCoincidenceCountsForGapsTwoToTwentyTwo",
+  "reviewer_operation": "site-review-j3sl4zMMqq2wEjcpd1hRQc6TVCVCUaKXh2dT0D-6xzM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I matched every higher-gap entry to its finite index and read both published language versions. The set membership equivalence includes all positive starts, so the target represents the complete numbers of coincidences and not only the historical finite-window search.",
+  "source_digest": "4dc3714e8ff6644a4b044f9b1bbd39307decd6c07c5c57e23fa66eb774f72171",
+  "target_id": "proposition"
+}
